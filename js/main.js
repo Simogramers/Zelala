@@ -8,14 +8,14 @@
 
   /* ---------- 1. Header & footer ---------- */
   const NAV = [
-    { label: "Home", href: "index.html", key: "home" },
-    { label: "Gallery", href: "memories.html", key: "memories" },
-    { label: "Rose", href: "about.html", key: "about" },
-    { label: "Letter", href: "letter.html", key: "letter" }
+    { label: "L-Bdaya", href: "index.html", key: "home" },
+    { label: "Souvenirat", href: "memories.html", key: "memories" },
+    { label: "L-Warda", href: "about.html", key: "about" },
+    { label: "L-Bra", href: "letter.html", key: "letter" }
   ];
 
   function buildHeader() {
-    if (page === "proposal") return; // keep the final scene clean
+    if (page === "proposal") return;
     const links = NAV.map(function (n) {
       const current = n.key === page ? ' aria-current="page"' : "";
       return '<li><a href="' + n.href + '"' + current + ">" + n.label + "</a></li>";
@@ -24,11 +24,11 @@
     const header = document.createElement("header");
     header.className = "site-header";
     header.innerHTML =
-      '<a class="wordmark" href="index.html" aria-label="Home">' +
-        '<span class="wordmark__name">ROSE</span>' +
+      '<a class="wordmark" href="index.html" aria-label="L-Bdaya">' +
+        '<span class="wordmark__name">WARDA</span>' +
         '<span class="wordmark__sub">' + C.recipientName + "</span>" +
       "</a>" +
-      '<button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">' +
+      '<button class="nav-toggle" aria-label="7l l-menu" aria-expanded="false" aria-controls="site-nav">' +
         "<span></span><span></span></button>" +
       '<nav id="site-nav" class="site-nav" aria-label="Main"><ul>' + links + "</ul></nav>";
     document.body.prepend(header);
@@ -38,7 +38,7 @@
 
     function setMenu(open) {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", open ? "Sd l-menu" : "7l l-menu");
       nav.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
     }
@@ -52,7 +52,6 @@
       if (e.key === "Escape") setMenu(false);
     });
 
-    // Header gets a background after a little scroll
     function onScroll() {
       header.classList.toggle("is-scrolled", window.scrollY > 40);
     }
@@ -119,7 +118,6 @@
       document.body.classList.add("page-leaving");
       setTimeout(function () { window.location.href = href; }, 380);
     });
-    // Back/forward cache fix (iOS Safari)
     window.addEventListener("pageshow", function (e) {
       if (e.persisted) document.body.classList.remove("page-leaving");
     });
@@ -215,7 +213,7 @@
 
       return '<article class="chapter reveal ' + (i % 2 ? "chapter--flip" : "") + '">' +
         '<div class="chapter__text">' +
-          '<span class="chapter__num">Chapter ' + (roman[i] || ch.id) + "</span>" +
+          '<span class="chapter__num">Chapitre ' + (roman[i] || ch.id) + "</span>" +
           (ch.date ? '<span class="chapter__date">' + ch.date + "</span>" : "") +
           "<h2>" + ch.title + "</h2>" +
           "<p>" + ch.text + "</p>" +
