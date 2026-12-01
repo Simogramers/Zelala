@@ -102,3 +102,7 @@ const SITE_CONFIG = {
 
   footerText: "Made with care, for Fatima Zahra."
 };
+
+// Makes the settings readable by main.js, gallery.js, letter.js and proposal.js.
+// (A top-level "const" is not attached to window automatically.)
+window.SITE_CONFIG = SITE_CONFIG;
