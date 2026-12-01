@@ -55,16 +55,16 @@
   /* ---------- Cinematic sequence ---------- */
   // Each stage adds a class to #scene; CSS handles the visuals.
   const TIMELINE = [
-    { at: 400,  cls: "stage-petals" },    // 2. petals appear
-    { at: 2200, cls: "stage-light" },     // 3. champagne light
-    { at: 3800, cls: "stage-ring" },      // 4. ring rises
-    { at: 5600, cls: "stage-glow" },      // 5/6. diamond catches light + glow
-    { at: 7000, cls: "stage-question" },  // 7. question fades in
+    { at: 400,  cls: "stage-petals" },    // fairy dust appears
+    { at: 2200, cls: "stage-light" },     // champagne light
+    { at: 3800, cls: "stage-ring" },      // ring rises
+    { at: 5600, cls: "stage-glow" },      // diamond catches light + glow
+    { at: 7000, cls: "stage-question" },  // question fades in
     { at: 8400, cls: "stage-actions" }    // buttons
   ];
 
   function runTimeline() {
-    scene.classList.add("stage-start");   // 1. dark burgundy atmosphere
+    scene.classList.add("stage-start");   // dark burgundy atmosphere
     if (reduceMotion) {
       TIMELINE.forEach(function (s) { scene.classList.add(s.cls); });
       onActionsReady();
@@ -86,7 +86,7 @@
     if (el.btnThink) el.btnThink.disabled = false;
   }
 
-  /* ---------- Petals ---------- */
+  /* ---------- Floating fairy dust ---------- */
   function startPetals(count) {
     if (window.RoseUI && el.petals) window.RoseUI.createPetals(el.petals, count);
   }
