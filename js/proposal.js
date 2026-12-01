@@ -25,7 +25,6 @@
     canvas: document.getElementById("confetti")
   };
 
-  /* ---------- Fill text from config ---------- */
   function setText(node, text) { if (node) node.textContent = text; }
   setText(el.question, P.question);
   setText(el.subtitle, P.subtitle);
@@ -36,7 +35,6 @@
   setText(document.getElementById("yes-signature"), P.yesSignature);
   setText(document.getElementById("think-message"), P.thinkMessage);
 
-  /* ---------- Distant lights (very subtle particles) ---------- */
   function createLights() {
     if (!el.lights || reduceMotion) return;
     const n = isSmall ? 14 : 26;
@@ -52,19 +50,17 @@
     }
   }
 
-  /* ---------- Cinematic sequence ---------- */
-  // Each stage adds a class to #scene; CSS handles the visuals.
   const TIMELINE = [
-    { at: 400,  cls: "stage-petals" },    // fairy dust appears
-    { at: 2200, cls: "stage-light" },     // champagne light
-    { at: 3800, cls: "stage-ring" },      // ring rises
-    { at: 5600, cls: "stage-glow" },      // diamond catches light + glow
-    { at: 7000, cls: "stage-question" },  // question fades in
-    { at: 8400, cls: "stage-actions" }    // buttons
+    { at: 400,  cls: "stage-petals" },
+    { at: 2200, cls: "stage-light" },
+    { at: 3800, cls: "stage-ring" },
+    { at: 5600, cls: "stage-glow" },
+    { at: 7000, cls: "stage-question" },
+    { at: 8400, cls: "stage-actions" }
   ];
 
   function runTimeline() {
-    scene.classList.add("stage-start");   // dark burgundy atmosphere
+    scene.classList.add("stage-start");
     if (reduceMotion) {
       TIMELINE.forEach(function (s) { scene.classList.add(s.cls); });
       onActionsReady();
@@ -86,18 +82,14 @@
     if (el.btnThink) el.btnThink.disabled = false;
   }
 
-  /* ---------- Floating fairy dust ---------- */
   function startPetals(count) {
     if (window.RoseUI && el.petals) window.RoseUI.createPetals(el.petals, count);
   }
 
-  /* ---------- Realistic diamond glints ---------- */
-  let sparkleTimer = null;
   function glint(strong) {
     if (!el.sparkles || reduceMotion) return;
     const g = document.createElement("span");
     g.className = "glint" + (strong ? " glint--strong" : "");
-    // Stay around the diamond (top-centre of the ring box)
     g.style.left = 50 + (Math.random() * 18 - 9) + "%";
     g.style.top = 16 + (Math.random() * 12 - 4) + "%";
     g.style.setProperty("--g", (strong ? 22 : 14) + Math.random() * 10 + "px");
@@ -108,14 +100,13 @@
     if (reduceMotion) return;
     glint(false);
     (function loop() {
-      sparkleTimer = setTimeout(function () {
+      setTimeout(function () {
         glint(scene.classList.contains("is-celebrating"));
         loop();
       }, scene.classList.contains("is-celebrating") ? 450 : 2200 + Math.random() * 1800);
     })();
   }
 
-  /* ---------- Gold confetti (canvas, no library) ---------- */
   const GOLD = ["#D5B477", "#E6CC98", "#B8944F", "#F8F0E8", "#B8324A"];
   let confetti = [];
   let raf = null;
@@ -162,8 +153,8 @@
     confetti = confetti.filter(function (p) { return p.life < p.max; });
     confetti.forEach(function (p) {
       p.life++;
-      p.vy += 0.18;          // gravity
-      p.vx *= 0.99;          // air drag
+      p.vy += 0.18;
+      p.vx *= 0.99;
       p.x += p.vx;
       p.y += p.vy;
       p.rot += p.vr;
@@ -185,7 +176,6 @@
 
   window.addEventListener("resize", function () { if (confetti.length) sizeCanvas(); });
 
-  /* ---------- Panels ---------- */
   function showPanel(panel) {
     scene.classList.add("is-answered");
     if (el.actions) el.actions.setAttribute("inert", "");
@@ -201,7 +191,6 @@
     }, reduceMotion ? 0 : 450);
   }
 
-  /* ---------- YES ---------- */
   function sayYes() {
     scene.classList.add("is-celebrating");
     if (el.btnYes) el.btnYes.disabled = true;
@@ -219,7 +208,6 @@
     }, reduceMotion ? 0 : 1200);
   }
 
-  /* ---------- LET ME THINK ---------- */
   function think() {
     showPanel(el.panelThink);
     if (el.btnBack) setTimeout(function () { el.btnBack.focus(); }, 200);
@@ -233,17 +221,14 @@
     });
   }
 
-  /* ---------- Events ---------- */
   if (el.btnYes) el.btnYes.addEventListener("click", sayYes);
   if (el.btnThink) el.btnThink.addEventListener("click", think);
   if (el.btnBack) el.btnBack.addEventListener("click", backToQuestion);
 
-  // Pause decorative loops when the tab is hidden
   document.addEventListener("visibilitychange", function () {
     scene.classList.toggle("is-paused", document.hidden);
   });
 
-  /* ---------- Go ---------- */
   if (el.actions) el.actions.setAttribute("inert", "");
   if (el.btnYes) el.btnYes.disabled = true;
   if (el.btnThink) el.btnThink.disabled = true;
