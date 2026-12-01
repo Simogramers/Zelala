@@ -12,7 +12,6 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L = C.letter;
 
-  /* ---------- Fill the letter from config ---------- */
   function line(tag, className, text) {
     const el = document.createElement(tag);
     el.className = className;
@@ -28,12 +27,10 @@
   paper.appendChild(line("p", "letter__sign", L.signature));
   paper.appendChild(line("p", "letter__name", L.signedBy));
 
-  // Paragraphs fade in one after another once the letter is out
   paper.querySelectorAll("p").forEach(function (p, i) {
     p.style.setProperty("--i", i);
   });
 
-  /* ---------- Open the envelope ---------- */
   let opened = false;
 
   function openLetter() {
@@ -42,18 +39,18 @@
 
     openBtn.setAttribute("aria-expanded", "true");
     openBtn.disabled = true;
-    envelope.classList.add("is-open");           // flap opens, seal fades
+    envelope.classList.add("is-open");
 
     const slideDelay = reduceMotion ? 0 : 750;
     const doneDelay = reduceMotion ? 0 : 2200;
 
     setTimeout(function () {
-      envelope.classList.add("is-letter-out");   // paper slides up
+      envelope.classList.add("is-letter-out");
       paper.setAttribute("aria-hidden", "false");
     }, slideDelay);
 
     setTimeout(function () {
-      envelope.classList.add("is-reading");      // paragraphs fade in
+      envelope.classList.add("is-reading");
       openBtn.hidden = true;
       if (continueLink) {
         continueLink.hidden = false;
@@ -68,10 +65,9 @@
 
   openBtn.addEventListener("click", openLetter);
 
-  // The envelope itself is also clickable / keyboard-activatable
   envelope.setAttribute("tabindex", "0");
   envelope.setAttribute("role", "button");
-  envelope.setAttribute("aria-label", "Open your letter");
+  envelope.setAttribute("aria-label", "7l l-bra dyalk");
   envelope.addEventListener("click", openLetter);
   envelope.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") {
