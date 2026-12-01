@@ -149,32 +149,49 @@
     });
   }
 
-  /* ---------- 6. Videos: loop, muted, play only when visible ---------- */
+  /* ---------- 6. Videos: always muted, looped, autoplay ---------- */
+  function tryPlay(v) {
+    v.muted = true;
+    v.defaultMuted = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
   function prepareVideo(v) {
     v.muted = true;
+    v.defaultMuted = true;
+    v.autoplay = true;
     v.loop = true;
     v.playsInline = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("autoplay", "");
+    v.setAttribute("loop", "");
     v.setAttribute("playsinline", "");
-    v.setAttribute("preload", "metadata");
+    v.setAttribute("webkit-playsinline", "");
+    v.setAttribute("preload", "auto");
     v.setAttribute("aria-hidden", "true");
     v.removeAttribute("controls");
+    v.addEventListener("canplay", function () { tryPlay(v); }, { once: true });
+    v.addEventListener("loadeddata", function () { tryPlay(v); }, { once: true });
+    tryPlay(v);
   }
+
   function initVideos(scope) {
-    const videos = (scope || document).querySelectorAll("video[data-autoplay]");
+    const videos = (scope || document).querySelectorAll("video");
     if (!videos.length) return;
     videos.forEach(prepareVideo);
-    if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+    if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         const v = en.target;
         if (en.isIntersecting) {
-          const p = v.play();
-          if (p && p.catch) p.catch(function () {});
-        } else {
+          tryPlay(v);
+        } else if (!reduceMotion) {
           v.pause();
         }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.15 });
     videos.forEach(function (v) { io.observe(v); });
   }
 
@@ -188,7 +205,7 @@
       const media = (ch.media || []).map(function (m) {
         if (m.type === "video") {
           return '<figure class="chapter__item chapter__item--video">' +
-            '<video data-autoplay muted loop playsinline preload="metadata" src="' + m.src + '"></video>' +
+            '<video data-autoplay autoplay muted loop playsinline webkit-playsinline preload="auto" src="' + m.src + '"></video>' +
             (m.caption ? "<figcaption>" + m.caption + "</figcaption>" : "") + "</figure>";
         }
         return '<figure class="chapter__item">' +
