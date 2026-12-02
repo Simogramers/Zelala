@@ -107,7 +107,7 @@
     })();
   }
 
-  const GOLD = ["#D5B477", "#E6CC98", "#B8944F", "#F8F0E8", "#B8324A"];
+  const GOLD = ["#D9A85C", "#F7D9A8", "#E98AA8", "#F8DCE6", "#FFF8FA", "#CDB8F0"];
   let confetti = [];
   let raf = null;
   let ctx = null;
