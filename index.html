@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#35121F">
+  <meta name="theme-color" content="#fff1f5">
   <meta name="robots" content="noindex, nofollow">
-  <title>Fatima Zahra</title>
+  <title>Fatima Zahra ✧</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/animations.css">
   <link rel="stylesheet" href="styles/responsive.css">
@@ -16,52 +16,42 @@
 <body data-page="home">
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <img class="hero__media" data-config-src="hero.image" src="img/hero/hero.webp" alt="Fatima Zahra" fetchpriority="high" onerror="this.style.display='none'">
-      <div class="hero__overlay"></div>
-      <div class="hero__content">
-        <p class="eyebrow">Mn 6 Avril 2020</p>
-        <h1 class="hero__title" data-config="hero.title">FATIMA ZAHRA</h1>
-        <p class="hero__sub" data-config="hero.subtitle">7ikaya bdat ghir b game w telifon.</p>
-        <a class="btn" href="#story" data-config="hero.cta">Dkhol l 3alamha</a>
-      </div>
-    </section>
-
-    <!-- Introduction -->
-    <section class="section section--ivory text-center">
-      <div class="narrow reveal">
-        <p class="lead" data-config="intro"></p>
-        <hr class="gold-rule">
-      </div>
-    </section>
-
-    <!-- Story chapters (built by js/main.js from config.js) -->
-    <section class="section section--dark" id="story">
-      <div class="container">
-        <div id="chapters"></div>
-      </div>
-    </section>
-
-    <!-- Nicknames (built by js/main.js from config.js) -->
-    <section class="section section--blush text-center">
-      <div class="container">
-        <div class="narrow reveal">
-          <h2>Chi smiyat dazo f tri9</h2>
-          <hr class="gold-rule">
-          <p>Kol smiya w 3ndha 7ikaytha, w kayna li ghir ana w nti li kanfhmoha.</p>
+    <section class="hero-page">
+      <div class="hero-card">
+        <p class="eyebrow"><span>✿</span> Mn 6 Avril 2020 <span>✿</span></p>
+        <div class="arch-wrap">
+          <img class="arch" data-config-src="hero.image" src="img/hero/hero.webp" alt="Fatima Zahra" fetchpriority="high" onerror="this.style.display='none'">
+          <span class="sparkle one" aria-hidden="true">✧</span>
+          <span class="sparkle two" aria-hidden="true">♡</span>
         </div>
-        <div id="nicknames" class="nicknames"></div>
+        <p class="small-script" data-config="hero.subtitle"></p>
+        <h1 data-config="hero.title">Fatima Zahra</h1>
+        <p class="hero-copy" data-config="intro"></p>
+        <a class="btn btn--primary btn--heart" href="#story" data-config="hero.cta">Dkhol l 3alamha</a>
       </div>
     </section>
 
-    <!-- Closing -->
-    <section class="section closing">
-      <div data-petals="8"></div>
-      <div class="container reveal" style="position:relative; z-index:2;">
-        <h2>Kol warda w 3ndha 9istha.</h2>
-        <a class="btn" href="memories.html">Chouf Kter</a>
+    <section class="content-page" id="story">
+      <div class="page-heading">
+        <p class="eyebrow"><span>✿</span> 7ikaytna <span>✿</span></p>
+        <h2>Fasl <em>b fasl.</em></h2>
       </div>
+      <div id="chapters"></div>
+    </section>
+
+    <section class="content-page">
+      <div class="page-heading">
+        <p class="eyebrow"><span>✧</span> smiyat <span>✧</span></p>
+        <h2>Chi smiyat dazo f tri9</h2>
+        <p class="lead">Kol smiya w 3ndha 7ikaytha, w kayna li ghir ana w nti li kanfhmoha.</p>
+      </div>
+      <div id="nicknames" class="nicknames"></div>
+    </section>
+
+    <section class="center-note">
+      <span class="tiny-flower">✿</span>
+      <h2>Kol jenniya 3ndha 7ikaya.</h2>
+      <a class="btn btn--primary" href="memories.html">Chouf Kter <span>→</span></a>
     </section>
   </main>
 
