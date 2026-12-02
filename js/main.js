@@ -10,7 +10,7 @@
   const NAV = [
     { label: "L-Bdaya", href: "index.html", key: "home" },
     { label: "Souvenirat", href: "memories.html", key: "memories" },
-    { label: "L-Warda", href: "about.html", key: "about" },
+    { label: "L-Jenniya", href: "about.html", key: "about" },
     { label: "L-Bra", href: "letter.html", key: "letter" }
   ];
 
@@ -25,7 +25,7 @@
     header.className = "site-header";
     header.innerHTML =
       '<a class="wordmark" href="index.html" aria-label="L-Bdaya">' +
-        '<span class="wordmark__name">WARDA</span>' +
+        '<span class="wordmark__name">JENNIYA</span>' +
         '<span class="wordmark__sub">' + C.recipientName + "</span>" +
       "</a>" +
       '<button class="nav-toggle" aria-label="7l l-menu" aria-expanded="false" aria-controls="site-nav">' +
@@ -64,10 +64,8 @@
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML =
-      '<svg class="footer-rose" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
-      '<circle cx="12" cy="12" r="5" fill="#B8324A"/>' +
-      '<path d="M12 7c3 0 5 2 5 5s-2 5-5 5" fill="none" stroke="#D5B477" stroke-width="1"/>' +
-      '<path d="M12 17v5" stroke="#D5B477" stroke-width="1.2"/></svg>' +
+      '<svg class="footer-star" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+      '<path d="M12 2l2.4 6.6L21 9.3l-5.2 4.3L17.5 21 12 17.2 6.5 21l1.7-7.4L3 9.3l6.6-.7z" fill="#D5B477"/></svg>' +
       "<p>" + C.footerText + "</p>";
     document.body.appendChild(footer);
   }
