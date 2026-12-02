@@ -15,7 +15,7 @@ const SITE_CONFIG = {
   ],
 
   hero: {
-    title: "FATIMA ZAHRA",
+    title: "Fatima Zahra",
     subtitle: "7ikaya bdat ghir b game w telifon.",
     cta: "Dkhol l 3alamha",
     image: "img/hero/hero.webp",
