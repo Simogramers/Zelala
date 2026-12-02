@@ -15,58 +15,24 @@
   ];
 
   function buildHeader() {
-    if (page === "proposal") return;
+    if (page === "proposal") return; // keep the final scene clean
     const links = NAV.map(function (n) {
       const current = n.key === page ? ' aria-current="page"' : "";
       return '<li><a href="' + n.href + '"' + current + ">" + n.label + "</a></li>";
     }).join("");
-
     const header = document.createElement("header");
     header.className = "site-header";
     header.innerHTML =
-      '<a class="wordmark" href="index.html" aria-label="L-Bdaya">' +
-        '<span class="wordmark__name">JENNIYA</span>' +
-        '<span class="wordmark__sub">' + C.recipientName + "</span>" +
-      "</a>" +
-      '<button class="nav-toggle" aria-label="7l l-menu" aria-expanded="false" aria-controls="site-nav">' +
-        "<span></span><span></span></button>" +
-      '<nav id="site-nav" class="site-nav" aria-label="Main"><ul>' + links + "</ul></nav>";
+      '<a class="brand" href="index.html"><span>✧</span>' + C.recipientName + "</a>" +
+      '<nav class="site-nav" aria-label="Main"><ul>' + links + "</ul></nav>";
     document.body.prepend(header);
-
-    const toggle = header.querySelector(".nav-toggle");
-    const nav = header.querySelector(".site-nav");
-
-    function setMenu(open) {
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Sd l-menu" : "7l l-menu");
-      nav.classList.toggle("is-open", open);
-      document.body.classList.toggle("menu-open", open);
-    }
-    toggle.addEventListener("click", function () {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setMenu(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setMenu(false);
-    });
-
-    function onScroll() {
-      header.classList.toggle("is-scrolled", window.scrollY > 40);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   function buildFooter() {
     if (page === "proposal") return;
     const footer = document.createElement("footer");
     footer.className = "site-footer";
-    footer.innerHTML =
-      '<svg class="footer-star" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
-      '<path d="M12 2l2.4 6.6L21 9.3l-5.2 4.3L17.5 21 12 17.2 6.5 21l1.7-7.4L3 9.3l6.6-.7z" fill="#D5B477"/></svg>' +
-      "<p>" + C.footerText + "</p>";
+    footer.innerHTML = "<p>✧ " + C.footerText + " ✧</p>";
     document.body.appendChild(footer);
   }
 
@@ -124,18 +90,18 @@
   /* ---------- 5. Floating petals (shared) ---------- */
   function createPetals(container, count) {
     if (!container || reduceMotion) return;
-    const colors = ["#B8324A", "#76283D", "#E8C9CD"];
+    const glyphs = ["✧", "♡", "✿", "✦"];
     const n = window.innerWidth < 600 ? Math.ceil(count * 0.6) : count;
     for (let i = 0; i < n; i++) {
       const p = document.createElement("span");
       p.className = "petal";
+      p.textContent = glyphs[i % glyphs.length];
       p.style.left = Math.random() * 100 + "%";
       p.style.setProperty("--size", 10 + Math.random() * 14 + "px");
       p.style.setProperty("--dur", 12 + Math.random() * 12 + "s");
       p.style.setProperty("--delay", -Math.random() * 20 + "s");
       p.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
-      p.style.setProperty("--spin", (Math.random() * 360 + 180) + "deg");
-      p.style.background = colors[i % colors.length];
+      p.style.setProperty("--spin", (Math.random() * 120 - 60) + "deg");
       container.appendChild(p);
     }
   }
@@ -237,6 +203,13 @@
     bindConfig();
     renderChapters();
     renderNicknames();
+    if (page !== "proposal") {
+      const dust = document.createElement("div");
+      dust.className = "floating-dust";
+      dust.setAttribute("aria-hidden", "true");
+      dust.setAttribute("data-petals", "12");
+      document.body.prepend(dust);
+    }
     initPetalLayers();
     initReveal();
     initVideos();
