@@ -10,6 +10,7 @@ const SITE_CONFIG = {
   nicknames: [
     { name: "Tabeeza", note: "Kelma khfifa bdat b da7ka w b9at las9a m3ana." },
     { name: "Fatoumy", note: "Smiytk b siba dyal kol nhar, fiha 7nana w 3afawiya." },
+    { name: "Zelala", note: "Smiya kat7rrk kolchi, w 7ikaytha ghir binatna." },
     { name: "Al Marhouma", note: "Nokta dyalna ghir ana w nti li fahminha mzyan." }
   ],
 
